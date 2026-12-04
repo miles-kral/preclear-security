@@ -71,6 +71,50 @@ document.addEventListener(
         }
 
 
+        const inquirySelect =
+            document.getElementById(
+                "inquiry_type"
+            );
+
+        if (inquirySelect) {
+
+            const inquiryTypes = {
+                investor: "Investor / Funding",
+                enterprise: "Enterprise / Security",
+                partner: "Strategic Partnership",
+                media: "Analyst / Media",
+                security: "Security Report"
+            };
+
+            const requestedType =
+                new URLSearchParams(
+                    window.location.search
+                ).get("type");
+
+            if (
+                requestedType
+                && inquiryTypes[requestedType]
+            ) {
+                inquirySelect.value =
+                    inquiryTypes[requestedType];
+
+                const messageField =
+                    document.getElementById(
+                        "message"
+                    );
+
+                if (
+                    requestedType === "investor"
+                    && messageField
+                    && !messageField.value
+                ) {
+                    messageField.value =
+                        "I'd like to receive the PreClear investor deck.";
+                }
+            }
+        }
+
+
         const mobileNavToggle =
             document.querySelector(
                 ".mobile-nav-toggle"

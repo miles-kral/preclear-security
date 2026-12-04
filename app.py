@@ -245,6 +245,8 @@ PAGES = {
     "/company.html": "company.html",
     "/investors.html": "investors.html",
     "/contact.html": "contact.html",
+    "/privacy.html": "privacy.html",
+    "/security.html": "security.html",
 }
 
 
@@ -373,6 +375,7 @@ def submit_contact(
         "Strategic Partnership",
         "Analyst / Media",
         "General Inquiry",
+        "Security Report",
     }
 
     if inquiry_type not in allowed_inquiry_types:
@@ -528,6 +531,17 @@ def favicon():
 def robots():
     return FileResponse(
         BASE_DIR / "robots.txt",
+        media_type="text/plain",
+    )
+
+
+@app.get(
+    "/.well-known/security.txt",
+    include_in_schema=False,
+)
+def security_txt():
+    return FileResponse(
+        BASE_DIR / "security.txt",
         media_type="text/plain",
     )
 
