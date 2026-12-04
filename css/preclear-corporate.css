@@ -6438,3 +6438,74 @@
     color: var(--color-blue-600);
     font-weight: 700;
 }
+
+.product-screens__group {
+    margin: 0 0 20px;
+    color: var(--color-navy-950);
+    font-size: 1.35rem;
+}
+
+.product-screens + .product-screens__group {
+    margin-top: 56px;
+}
+
+.investor-screens {
+    align-items: start;
+}
+
+.product-screens figure a,
+.investor-screens figure a {
+    display: block;
+    cursor: zoom-in;
+}
+
+
+/* PRODUCTS: PHONE */
+
+.product-phone {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 64px;
+    align-items: center;
+    margin-top: 56px;
+}
+
+.product-phone img {
+    width: 100%;
+    height: auto;
+    border: 10px solid #0a1728;
+    border-radius: 36px;
+    box-shadow: 0 30px 80px rgba(8, 23, 43, 0.18);
+}
+
+.product-phone__copy {
+    max-width: 520px;
+}
+
+.product-phone__copy h3 {
+    color: var(--color-navy-950);
+    font-size: 2rem;
+}
+
+.product-phone__copy p {
+    color: var(--color-gray-700);
+    font-size: 1.05rem;
+}
+
+@media (max-width: 760px) {
+
+    .product-phone {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        justify-items: center;
+    }
+
+    .product-phone img {
+        max-width: 280px;
+    }
+
+}
+
+.product-phone + .product-screens__group {
+    margin-top: 80px;
+}
